@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work — Case Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg-page: #ffffff;
+      --hover-yellow: #FECC00;
+      --text-dark: #111111;
+      --text-muted: #767676;
+      --border-light: #e5e5e5;
+      --grid-gap: 18px;
+      --row-height: 360px;
+      --container-pad: 32px;
+      --transition-smooth: 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-dark);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ===========================
+       Main Wrapper
+    =========================== */
+    .work-page {
+      width: 100%;
+      max-width: 1920px;
+      margin: 0 auto;
+      padding: 28px var(--container-pad) 96px;
+    }
+
+    /* ===========================
+       Minimal Top Search Bar
+    =========================== */
+    .work-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+      min-height: 40px;
+    }
+
+    .search-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      position: relative;
+    }
+
+    .search-toggle {
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 6px 4px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: #b0b0b0;
+      transition: color 0.2s ease;
+    }
+
+    .search-toggle:hover,
+    .search-box.active .search-toggle {
+      color: var(--text-dark);
+    }
+
+    .search-toggle svg {
+      width: 18px;
+      height: 18px;
+      stroke-width: 1.8;
+    }
+
+    .search-input-wrap {
+      width: 0;
+      overflow: hidden;
+      opacity: 0;
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+      display: flex;
+      align-items: center;
+      border-bottom: 1px solid transparent;
+    }
+
+    .search-box.active .search-input-wrap {
+      width: 280px;
+      opacity: 1;
+      border-bottom-color: var(--text-dark);
+    }
+
+    .search-input {
+      width: 100%;
+      border: none;
+      outline: none;
+      background: transparent;
+      font-family: "Inter", sans-serif;
+      font-size: 14px;
+      color: var(--text-dark);
+      padding: 6px 4px;
+    }
+
+    .search-input::placeholder {
+      color: #9e9e9e;
+    }
+
+    .search-clear {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: #888888;
+      font-size: 18px;
+      line-height: 1;
+      padding: 0 4px;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: inline-block;
+    }
+
+    .search-clear:hover {
+      color: var(--text-dark);
+    }
+
+    .results-count {
+      font-size: 13px;
+      color: var(--text-muted);
+      letter-spacing: 0.01em;
+    }
+
+    /* ===========================
+       Asymmetric 12-Column Grid
+    =========================== */
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: var(--grid-gap);
+      grid-auto-rows: var(--row-height);
+    }
+
+    /* Column Span Utilities matching Ogilvy rhythm */
+    .span-2 { grid-column: span 2; }
+    .span-4 { grid-column: span 4; }
+    .span-6 { grid-column: span 6; }
+
+    /* ===========================
+       Work Card & Yellow Hover
+    =========================== */
+    .work-card {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f2f2f2;
+      text-decoration: none;
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .work-card__media {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Yellow Hover Overlay */
+    .work-card__overlay {
+      position: absolute;
+      inset: 0;
+      background-color: var(--hover-yellow);
+      opacity: 0;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: opacity var(--transition-smooth);
+    }
+
+    .work-card:hover .work-card__overlay,
+    .work-card:focus-visible .work-card__overlay {
+      opacity: 1;
+    }
+
+    .work-card:hover .work-card__media,
+    .work-card:focus-visible .work-card__media {
+      transform: scale(1.04);
+    }
+
+    .work-card:focus-visible {
+      outline: 2px solid var(--text-dark);
+      outline-offset: 2px;
+    }
+
+    .work-card__content {
+      transform: translateY(12px);
+      transition: transform var(--transition-smooth);
+    }
+
+    .work-card:hover .work-card__content,
+    .work-card:focus-visible .work-card__content {
+      transform: translateY(0);
+    }
+
+    .work-card__client {
+      display: block;
+      font-family: "Inter", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      margin-bottom: 10px;
+      opacity: 0.85;
+    }
+
+    .work-card__title {
+      font-family: "Outfit", sans-serif;
+      font-size: 26px;
+      font-weight: 600;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--text-dark);
+    }
+
+    .work-card__footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transform: translateY(8px);
+      transition: transform var(--transition-smooth);
+    }
+
+    .work-card:hover .work-card__footer,
+    .work-card:focus-visible .work-card__footer {
+      transform: translateY(0);
+    }
+
+    .work-card__tag {
+      font-size: 12px;
+      font-weight: 500;
+      color: rgba(17, 17, 17, 0.78);
+    }
+
+    .work-card__arrow {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
+    }
+
+    .work-card:hover .work-card__arrow {
+      transform: translateX(4px);
+    }
+
+    /* Compact Typography for Narrow 2-Column Portrait Cards */
+    .work-card.span-2 .work-card__overlay {
+      padding: 20px 18px;
+    }
+
+    .work-card.span-2 .work-card__client {
+      font-size: 11px;
+      margin-bottom: 8px;
+    }
+
+    .work-card.span-2 .work-card__title {
+      font-size: 18px;
+      line-height: 1.22;
+    }
+
+    .work-card.span-2 .work-card__tag {
+      font-size: 11px;
+    }
+
+    /* Hidden cards until Load More */
+    .work-card.is-hidden {
+      display: none;
+    }
+
+    /* ===========================
+       Empty State
+    =========================== */
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 80px 20px;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .empty-state.visible {
+      display: block;
+    }
+
+    /* ===========================
+       Load More Button
+    =========================== */
+    .load-more-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 56px;
+    }
+
+    .load-more-btn {
+      font-family: "Outfit", sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-dark);
+      background-color: transparent;
+      border: 1.5px solid var(--text-dark);
+      padding: 14px 36px;
+      cursor: pointer;
+      transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+    }
+
+    .load-more-btn:hover {
+      background-color: var(--hover-yellow);
+      border-color: var(--hover-yellow);
+      color: var(--text-dark);
+    }
+
+    .load-more-btn.hidden {
+      display: none;
+    }
+
+    /* ===========================
+       Responsive Breakpoints
+    =========================== */
+    @media (max-width: 1280px) {
+      :root {
+        --row-height: 310px;
+        --container-pad: 24px;
+      }
+
+      .work-card__title {
+        font-size: 22px;
+      }
+
+      .work-card.span-2 .work-card__title {
+        font-size: 16px;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      :root {
+        --row-height: 290px;
+        --grid-gap: 14px;
+        --container-pad: 20px;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(6, 1fr);
+      }
+
+      .span-6 { grid-column: span 6; }
+      .span-4 { grid-column: span 3; }
+      .span-2 { grid-column: span 3; }
+
+      .work-card.span-2 .work-card__overlay {
+        padding: 24px;
+      }
+
+      .work-card.span-2 .work-card__title {
+        font-size: 20px;
+      }
+    }
+
+    @media (max-width: 639px) {
+      :root {
+        --row-height: 280px;
+        --grid-gap: 12px;
+        --container-pad: 16px;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .span-6,
+      .span-4,
+      .span-2 {
+        grid-column: span 1;
+      }
+
+      .search-box.active .search-input-wrap {
+        width: 210px;
+      }
+    }
+
+    /* ===========================
+       Site Header / Navbar
+    =========================== */
+    .site-nav {
+      width: 100%;
+      background: #142e2c;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+      padding: 18px max(5%, calc((100% - 1200px) / 2));
+      font-family: Arial, Helvetica, sans-serif;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 2px 12px rgba(6, 27, 24, 0.18);
+    }
+
+    .site-nav a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .site-nav img {
+      width: 230px;
+      height: auto;
+      display: block;
+    }
+
+    .site-nav nav {
+      display: flex;
+      gap: 24px;
+      font-size: 13px;
+    }
+
+    .site-nav .nav-btn {
+      display: inline-block;
+      padding: 14px 23px;
+      background: #087e70;
+      color: #ffffff;
+      border-radius: 5px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .site-nav nav {
+        display: none;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .site-nav img {
+        width: 155px;
+      }
+
+      .site-nav .nav-btn {
+        padding: 9px 12px;
+        font-size: 12px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-nav">
+    <a href="index.html#home"
+      ><img
+        alt="Ajay Adlakha — original logo"
+        src="assets/images/ajay-adlakha-logo.webp"
+    /></a>
+    <nav aria-label="Main navigation">
+      <a href="index.html#about">About Ajay</a>
+      <a href="index.html#framework">Framework</a>
+      <a href="index.html#manual">Brand Manual</a>
+      <a href="index.html#book">Book</a>
+      <a aria-current="page" href="workList.html">Case Study</a>
+      <a href="blog/index.html">Blogs</a>
+    </nav>
+    <a class="nav-btn" href="https://wa.me/919210299959">Talk to Ajay ↗</a>
+  </header>
+  <!-- Drop this <main> block directly between your existing Header and Footer -->
+  <main class="work-page">
+    <!-- Minimal Search Bar -->
+    <div class="work-toolbar">
+      <div class="search-box" id="searchBox">
+        <button
+          type="button"
+          class="search-toggle"
+          id="searchToggle"
+          aria-label="Search work"
+          aria-expanded="false"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+        <div class="search-input-wrap">
+          <input
+            type="text"
+            class="search-input"
+            id="searchInput"
+            placeholder="Search client, campaign, or category..."
+            autocomplete="off"
+          />
+          <button type="button" class="search-clear" id="searchClear" aria-label="Clear search">×</button>
+        </div>
+      </div>
+
+      <span class="results-count" id="resultsCount"></span>
+    </div>
+
+    <!-- Asymmetric Work Grid -->
+    <section class="work-grid" id="workGrid" aria-label="Featured Work"></section>
+
+    <!-- Empty Search State -->
+    <div class="empty-state" id="emptyState">
+      No matching case studies found. Try a different client or keyword.
+    </div>
+
+    <!-- Load More -->
+    <div class="load-more-wrap">
+      <button type="button" class="load-more-btn" id="loadMoreBtn">Load More Work</button>
+    </div>
+  </main>
+
+  <script>
+    /**
+     * Grid Rhythm (12 columns per row):
+     * Row 1: 4 + 6 + 2 = 12  (Exact match to reference Row 1)
+     * Row 2: 4 + 4 + 2 + 2 = 12 (Exact match to reference Row 2)
+     * Row 3: 2 + 6 + 4 = 12
+     * Row 4: 6 + 4 + 2 = 12
+     */
+    const WORK_ITEMS = [
+      // --- ROW 1 (4 + 6 + 2) ---
+      {
+        client: "Aldi",
+        title: "The Feast of the Uninvited",
+        category: "Brand Film",
+        span: "span-4",
+        href: "workDetail.html?id=1",
+        image: "https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        client: "TK Maxx",
+        title: "Festive Street — Gift Bigger",
+        category: "Integrated Campaign",
+        span: "span-6",
+        href: "workDetail.html?id=2",
+        image: "https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        client: "Huggies",
+        title: "Protection for the Biggest Releases",
+        category: "OOH & Print",
+        span: "span-2",
+        href: "workDetail.html?id=3",
+        image: "https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // --- ROW 2 (4 + 4 + 2 + 2) ---
+      {
+        client: "Coca-Cola",
+        title: "Tiny Tales of Togetherness",
+        category: "Animation & Social",
+        span: "span-4",
+        href: "workDetail.html?id=4",
+        image: "https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        client: "Ford",
+        title: "Built for Every Detour",
+        category: "Commercial",
+        span: "span-4",
+        href: "workDetail.html?id=5",
+        image: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        client: "Tabasco",
+        title: "Handle the Heat",
+        category: "Design & Packaging",
+        span: "span-2",
+        href: "workDetail.html?id=6",
+        image: "https://images.unsplash.com/photo-1588252303782-cb80119abd6d?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        client: "Dove",
+        title: "Unfiltered Beauty",
+        category: "Digital & PR",
+        span: "span-2",
+        href: "workDetail.html?id=7",
+        image: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=700&q=80"
+      },
+
+      // --- ROW 3 (2 + 6 + 4) — Revealed on Load More ---
+      {
+        client: "Nike",
+        title: "Midnight Run Club",
+        category: "Experiential",
+        span: "span-2",
+        href: "workDetail.html?id=8",
+        image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=700&q=80"
+      },
+      {
+        client: "IKEA",
+        title: "Spaces That Adapt With You",
+        category: "Brand Identity",
+        span: "span-6",
+        href: "workDetail.html?id=9",
+        image: "https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        client: "Samsung",
+        title: "Frame the Unseen",
+        category: "Product Launch",
+        span: "span-4",
+        href: "workDetail.html?id=10",
+        image: "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1000&q=80"
+      },
+
+      // --- ROW 4 (6 + 4 + 2) — Revealed on Load More ---
+      {
+        client: "Spotify",
+        title: "Soundtrack of the City",
+        category: "OOH & Digital",
+        span: "span-6",
+        href: "workDetail.html?id=11",
+        image: "https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=1400&q=80"
+      },
+      {
+        client: "L'Oréal",
+        title: "Science Meets Glow",
+        category: "Campaign Film",
+        span: "span-4",
+        href: "workDetail.html?id=12",
+        image: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        client: "Red Bull",
+        title: "Zero Gravity",
+        category: "Social Content",
+        span: "span-2",
+        href: "workDetail.html?id=13",
+        image: "https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=700&q=80"
+      }
+    ];
+
+    const INITIAL_VISIBLE = 7; // First 2 full rows (3 + 4 cards)
+    let visibleCount = INITIAL_VISIBLE;
+
+    const workGrid = document.getElementById("workGrid");
+    const searchBox = document.getElementById("searchBox");
+    const searchToggle = document.getElementById("searchToggle");
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    const resultsCount = document.getElementById("resultsCount");
+    const emptyState = document.getElementById("emptyState");
+    const loadMoreBtn = document.getElementById("loadMoreBtn");
+
+    function createCardHTML(item, index) {
+      const hiddenClass = index >= visibleCount ? "is-hidden" : "";
+      return `
+        <a
+          href="${item.href}"
+          class="work-card ${item.span} ${hiddenClass}"
+          data-client="${item.client.toLowerCase()}"
+          data-title="${item.title.toLowerCase()}"
+          data-category="${item.category.toLowerCase()}"
+        >
+          <img
+            src="${item.image}"
+            alt="${item.client} — ${item.title}"
+            class="work-card__media"
+            loading="lazy"
+          />
+          <div class="work-card__overlay">
+            <div class="work-card__content">
+              <span class="work-card__client">${item.client}</span>
+              <h2 class="work-card__title">${item.title}</h2>
+            </div>
+            <div class="work-card__footer">
+              <span class="work-card__tag">${item.category}</span>
+              <span class="work-card__arrow" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </span>
+            </div>
+          </div>
+        </a>
+      `;
+    }
+
+    function renderGrid(query = "") {
+      const term = query.trim().toLowerCase();
+      const filtered = term
+        ? WORK_ITEMS.filter(
+            (item) =>
+              item.client.toLowerCase().includes(term) ||
+              item.title.toLowerCase().includes(term) ||
+              item.category.toLowerCase().includes(term)
+          )
+        : WORK_ITEMS;
+
+      workGrid.innerHTML = filtered
+        .map((item, idx) => createCardHTML(item, term ? 0 : idx))
+        .join("");
+
+      // Toggle empty state
+      emptyState.classList.toggle("visible", filtered.length === 0);
+
+      // Update results label when searching
+      resultsCount.textContent = term
+        ? `${filtered.length} ${filtered.length === 1 ? "project" : "projects"}`
+        : "";
+
+      // Toggle Load More button
+      const hasMore = !term && visibleCount < filtered.length;
+      loadMoreBtn.classList.toggle("hidden", !hasMore);
+    }
+
+    // Search interactions
+    searchToggle.addEventListener("click", () => {
+      const isOpen = searchBox.classList.toggle("active");
+      searchToggle.setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        searchInput.focus();
+      } else {
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderGrid();
+      }
+    });
+
+    searchInput.addEventListener("input", (e) => {
+      const val = e.target.value;
+      searchClear.classList.toggle("visible", val.length > 0);
+      renderGrid(val);
+    });
+
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      searchInput.focus();
+      renderGrid();
+    });
+
+    // Load More interaction
+    loadMoreBtn.addEventListener("click", () => {
+      visibleCount += 6;
+      renderGrid(searchInput.value);
+    });
+
+    // Initial render
+    renderGrid();
+  </script>
+</body>
+</html>

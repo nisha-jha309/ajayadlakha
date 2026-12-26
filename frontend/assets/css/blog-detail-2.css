@@ -1,0 +1,1 @@
+/* Align sort control beside close button */ .drawer-top{justify-content:flex-start;gap:10px}.drawer-top h3{margin-right:auto}.drawer-top .sort-select{margin-left:auto;flex:0 1 auto}.drawer-top #close{flex:0 0 auto;margin:0;padding:4px;min-width:32px}@media(max-width:380px){.drawer-top{gap:6px}.drawer-top h3{font-size:18px}.drawer-top #close{min-width:26px}}

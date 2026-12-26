@@ -1,0 +1,8 @@
+.not-found {
+  text-align: center;
+}
+
+.not-found .lead {
+  margin-inline: auto;
+  margin-bottom: 28px;
+}

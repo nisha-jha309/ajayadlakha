@@ -1,0 +1,30 @@
+:root {
+  /* Brand palette (from existing frontend) */
+  --color-ink: #142e2c;
+  --color-teal: #087e70;
+  --color-mint: #19b59a;
+  --color-mint-soft: #8de4d1;
+  --color-mint-nav: #92dac9;
+  --color-paper: #f5f7f4;
+  --color-muted: #526360;
+  --color-line: #d8e2de;
+  --color-white: #ffffff;
+  --color-footer-text: #c6dbd4;
+  --color-footer-rule: #41615c;
+  --color-footer-muted: #b4d1c8;
+
+  /* Typography */
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-serif: Georgia, serif;
+
+  /* Layout */
+  --container-max: 1200px;
+  --nav-height: 84px;
+  --radius-sm: 4px;
+  --radius-md: 5px;
+  --radius-lg: 8px;
+
+  /* Elevation & Layers */
+  --shadow-nav: 0 2px 12px rgba(6, 27, 24, 0.18);
+  --z-nav: 1000;
+}

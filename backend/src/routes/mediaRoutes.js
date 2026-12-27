@@ -10,6 +10,12 @@ import { requireAdmin } from '../middleware/auth.js';
 import { sanitizeSvg } from '../utils/svgSanitizer.js';
 import { buildUsageMap } from '../utils/mediaUsage.js';
 import { slugify } from '../utils/validators.js';
+import {
+  deleteFromVercelBlob,
+  isBlobMedia,
+  isVercelBlobEnabled,
+  uploadToVercelBlob,
+} from '../utils/vercelBlobStorage.js';
 
 export function getMediaStorageDir() {
   const configured = process.env.MEDIA_STORAGE_DIR;
@@ -295,7 +301,9 @@ router.post('/upload', upload.array('files', 20), async (req, res, next) => {
 
     const created = [];
     for (const file of files) {
-      const processed = await processAndStoreFile(file);
+      const processed = isVercelBlobEnabled()
+        ? await uploadToVercelBlob(file, ALLOWED_TYPES.get(file.mimetype))
+        : await processAndStoreFile(file);
       const doc = await Media.create({
         ...processed,
         title: path.parse(file.originalname).name,
@@ -336,7 +344,11 @@ router.post('/bulk-delete', async (req, res, next) => {
         });
         continue;
       }
-      await Promise.all(getDerivedPaths(item).map(safeUnlink));
+      if (isBlobMedia(item)) {
+        await deleteFromVercelBlob(item);
+      } else {
+        await Promise.all(getDerivedPaths(item).map(safeUnlink));
+      }
       await Media.deleteOne({ _id: item._id });
       deleted.push(String(item._id));
     }
@@ -400,22 +412,38 @@ router.post('/:id/replace', upload.single('file'), async (req, res, next) => {
     }
 
     const existingBase = path.parse(existing.filename).name;
-    const oldPaths = getDerivedPaths(existing);
-    const processed = await processAndStoreFile(req.file, existingBase);
+    const wasBlob = isBlobMedia(existing);
+    const useBlob = isVercelBlobEnabled();
 
-    // Clean up old files if extension/derived paths changed
-    const newPaths = new Set([
-      processed.storedPath,
-      processed.thumbnailUrl
-        ? path.join(getMediaStorageDir(), 'thumbs', path.basename(processed.thumbnailUrl))
-        : '',
-      processed.webpUrl
-        ? path.join(getMediaStorageDir(), 'webp', path.basename(processed.webpUrl))
-        : '',
-    ]);
-    await Promise.all(
-      oldPaths.filter((p) => p && !newPaths.has(p)).map(safeUnlink)
-    );
+    let processed;
+    if (useBlob) {
+      processed = await uploadToVercelBlob(
+        req.file,
+        ALLOWED_TYPES.get(req.file.mimetype),
+        existingBase
+      );
+      if (wasBlob) await deleteFromVercelBlob(existing);
+      else await Promise.all(getDerivedPaths(existing).map(safeUnlink));
+    } else {
+      const oldPaths = wasBlob ? [] : getDerivedPaths(existing);
+      processed = await processAndStoreFile(req.file, existingBase);
+      if (wasBlob) {
+        await deleteFromVercelBlob(existing);
+      } else {
+        const newPaths = new Set([
+          processed.storedPath,
+          processed.thumbnailUrl
+            ? path.join(getMediaStorageDir(), 'thumbs', path.basename(processed.thumbnailUrl))
+            : '',
+          processed.webpUrl
+            ? path.join(getMediaStorageDir(), 'webp', path.basename(processed.webpUrl))
+            : '',
+        ]);
+        await Promise.all(
+          oldPaths.filter((p) => p && !newPaths.has(p)).map(safeUnlink)
+        );
+      }
+    }
 
     Object.assign(existing, processed);
     await existing.save();
@@ -443,7 +471,11 @@ router.delete('/:id', async (req, res, next) => {
       });
     }
 
-    await Promise.all(getDerivedPaths(item).map(safeUnlink));
+    if (isBlobMedia(item)) {
+      await deleteFromVercelBlob(item);
+    } else {
+      await Promise.all(getDerivedPaths(item).map(safeUnlink));
+    }
     await Media.deleteOne({ _id: item._id });
     res.json({ message: 'Media file deleted.' });
   } catch (err) {

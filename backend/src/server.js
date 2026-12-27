@@ -57,6 +57,16 @@ app.get('/api/health', (_req, res) => {
   res.json({ status: 'ok' });
 });
 
+// Ensure MongoDB connection is ready for serverless cold starts
+app.use('/api', async (_req, _res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (err) {
+    next(err);
+  }
+});
+
 app.use('/api/auth', authRoutes);
 app.use('/api/public', publicRoutes);
 app.use('/api/admin/works', workRoutes);
@@ -72,13 +82,17 @@ app.use('/api', (_req, res) => {
 
 app.use(errorHandler);
 
-Promise.all([connectDB(), ensureStorageDirs()])
-  .then(() => {
-    app.listen(PORT, () => {
-      console.log(`Backend listening on http://localhost:${PORT}`);
+if (!process.env.VERCEL) {
+  Promise.all([connectDB(), ensureStorageDirs()])
+    .then(() => {
+      app.listen(PORT, () => {
+        console.log(`Backend listening on http://localhost:${PORT}`);
+      });
+    })
+    .catch((err) => {
+      console.error('Failed to start backend:', err.message);
+      process.exit(1);
     });
-  })
-  .catch((err) => {
-    console.error('Failed to start backend:', err.message);
-    process.exit(1);
-  });
+}
+
+export default app;

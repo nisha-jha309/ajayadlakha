@@ -1,5 +1,6 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import crypto from 'node:crypto';
 import { Router } from 'express';
 import multer from 'multer';
@@ -17,15 +18,21 @@ import {
   uploadToVercelBlob,
 } from '../utils/vercelBlobStorage.js';
 
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
+
 export function getMediaStorageDir() {
   const configured = process.env.MEDIA_STORAGE_DIR;
   return configured
     ? path.resolve(configured)
-    : path.resolve(process.cwd(), 'uploads');
+    : path.resolve(__dirname, '../../uploads');
 }
 
 export async function ensureStorageDirs() {
   const root = getMediaStorageDir();
+  if (process.env.VERCEL && !process.env.MEDIA_STORAGE_DIR) {
+    return root;
+  }
   await Promise.all([
     fs.mkdir(path.join(root, 'originals'), { recursive: true }),
     fs.mkdir(path.join(root, 'thumbs'), { recursive: true }),
